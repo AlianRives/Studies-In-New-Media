@@ -105,7 +105,7 @@ a[href^="http"]:hover {
 </style><script role="script" id="twine-user-script" type="text/twine-javascript">(function () {
   var sd = document.querySelector('tw-storydata');
   if (!sd) return;
-  // Each time a node is clicked, put its name in the URL so it has its own address
+  /* Each time a node is clicked, put its name in the URL so it has its own address */
   document.addEventListener('click', function (e) {
     var link = e.target.closest && e.target.closest('tw-link');
     if (!link) return;
@@ -118,8 +118,9 @@ a[href^="http"]:hover {
       }
     }
   }, true);
-  // Browser Back/Forward: reload so the passage in the URL is shown
+  /* Browser Back/Forward (or editing the #): reload so the passage in the URL is shown */
   window.addEventListener('popstate', function () { location.reload(); });
+  window.addEventListener('hashchange', function () { location.reload(); });
 })();</script><tw-passagedata pid="1" name="Studies in New Media" tags="" position="1500,700" size="100,100">&#39;&#39;Studies in New Media&#39;&#39;
 
 &lt;img src=&quot;https://drive.google.com/thumbnail?id=1xn1Hjq8gWLVFf054rtdaDrEXBZwC11jl&amp;sz=w500&quot; alt=&quot;Image of New Media&quot;&gt;
@@ -1213,7 +1214,8 @@ Despite these limitations, Manovich’s argument remains useful for analyzing co
 
 </tw-passagedata></tw-storydata>
 <script>
-/* Deep links: index.html#Passage%20Name opens that node directly (must run before the Harlowe engine). */
+/* Deep links: index.html#Passage%20Name opens that node directly.
+   Must run BEFORE the Harlowe engine below. */
 (function () {
   var sd = document.querySelector('tw-storydata');
   var wanted = '';
@@ -1223,6 +1225,9 @@ Despite these limitations, Manovich’s argument remains useful for analyzing co
   for (var i = 0; i < all.length; i++) {
     if (all[i].getAttribute('name') === wanted) {
       sd.setAttribute('startnode', all[i].getAttribute('pid'));
+      /* Harlowe restores the last visited passage from sessionStorage and
+         ignores startnode, so drop that saved session to honor the URL. */
+      try { sessionStorage.removeItem('Saved Session'); } catch (e) {}
       break;
     }
   }
